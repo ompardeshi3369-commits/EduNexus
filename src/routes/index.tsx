@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { LandingBackground } from "@/components/landing-background";
 import { CampusHeroCap } from "@/components/campus-hero-details";
 import { DockNav } from "@/components/dock-nav";
@@ -93,6 +94,23 @@ const NOTICE_TAG_STYLES: Record<string, string> = {
 
 
 function Index() {
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    if (searchParams.get("type") === "recovery" || hashParams.get("type") === "recovery") {
+      window.location.replace(`/reset-password${window.location.search}${window.location.hash}`);
+      return;
+    }
+    if (
+      searchParams.has("code") ||
+      searchParams.has("error") ||
+      hashParams.has("access_token") ||
+      hashParams.has("error")
+    ) {
+      window.location.replace(`/auth${window.location.search}${window.location.hash}`);
+    }
+  }, []);
+
   return (
     <div id="top" className="homepage-warm relative min-h-screen overflow-x-clip bg-background text-foreground">
       <LandingBackground />

@@ -65,6 +65,17 @@ export function AuthPage() {
   }
 
   useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const oauthError =
+      searchParams.get("error_description") ||
+      hashParams.get("error_description") ||
+      searchParams.get("error") ||
+      hashParams.get("error");
+    if (oauthError) {
+      setError(oauthError);
+    }
+
     async function redirectByRole(userId: string) {
       const { data: rows } = await supabase
         .from("user_roles")
