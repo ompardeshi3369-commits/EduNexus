@@ -1,0 +1,29 @@
+- Keep campus page metadata in each leaf route using the shared page-head helper, so module tabs have distinct titles.
+- Keep numeric animation in AnimatedCounter with final-value accessibility and reduced-motion support, so animation does not alter the displayed data or layout.
+- Share decorative campus backgrounds through CampusBackground and semantic CSS tokens, so public and signed-in pages stay consistent without affecting interactions.
+- Landing page uses LandingBackground (CSS-only aurora, rotating compass rings, rising sparks with reduced-motion fallback); CampusImageBackground is no longer used there.
+- Scope public homepage palette overrides to its wrapper and keep decorative reference details in the campus-hero-details module (CampusHeroOutline, CampusHeroCap), so homepage styling cannot recolor authentication or signed-in workspaces.
+- Keep pointer-responsive background motion inside CampusScene with passive page listeners and reduced-motion support, so decorative interaction never captures controls.
+- Keep rotating headline measurement and motion in RotatingHeadline, fitting the longest phrase to available space and providing static reduced-motion text to prevent layout jumps.
+- Keep password recovery on a public reset route; accept recovery links or PASSWORD_RECOVERY events rather than ordinary sessions, and validate the user before updating the password.
+- Keep administration at /admin; authorize staff reads server-side and staff mutations in database functions, with hashed email-bound single-use invitations and last-admin protection to prevent privilege escalation.
+- Validate password login selection against protected user_roles before navigation; reject mismatches and clear the session rather than changing permissions to match a selected button.
+- Use the signup response session to distinguish confirmed creation from pending verification; clear automatic signup sessions before returning to sign-in, and check protected roles on explicit login.
+- Keep the auth.users signup trigger attached to public.handle_new_user so profiles and protected roles are created atomically, with staff invitations validated before staff access is assigned.
+- Keep faculty presentation at /faculty, separate from student modules; redirect approved faculty away from the student shell and show empty teaching states until real records are connected.
+- Define faculty section labels once in the faculty module catalogue; use the un-nested /faculty/modules/$slug route for full-page sections with distinct metadata and a return link.
+- Render faculty module logos through FacultyModuleEmblem (liquid seal, orbit ring, module glyph) on cards and section headers; per-module colour pairs come from semantic tokens and every motion stops under reduced motion, so logos stay coherent in both themes.
+- Keep faculty attendance in the shared FacultyAttendance workspace with owner-scoped RLS and version-checked saves; snapshot rosters per session so roster edits cannot rewrite attendance history.
+- Keep theme selection in the shared ThemeToggle, defaulting to light unless dark was explicitly saved and synchronizing all switches; workspace headers expose the same preference without changing access or data.
+- Keep faculty Academics records in faculty_courses and course_plan_sessions with faculty-owner RLS; count lectures conducted only from sessions marked conducted.
+- Student attendance is derived: a DB trigger rebuilds student_attendance_records from each faculty workspace on save, and students read only rows matching their official, locked, unique profile roll number; never let students write attendance or change a linked roll number themselves (faculty or admin change it via staff_set_student_roll_no).
+- Compute student attendance figures only in src/lib/student-attendance.ts (one requirement constant, exact comparison, rounding for display only) so the dashboard tile and Attendance page always agree.
+- Share attendance subjects through attendance-subjects, derived from the timetable with separate electives and legacy aliases; count each saved session only against its canonical subject, so empty subjects never imply absence.
+- Timesheet and Academics share course_plan_sessions and the faculty-scoped academics query; edit the same planned lecture instead of keeping a second teaching log.
+- Keep resource files in private course-resources storage with matching course_resources metadata; RLS grants students only all-division or profile-division materials, while faculty manage their own uploads.
+- Bind storage download policies explicitly to the authenticated caller's protected role and profile division, not only metadata visibility, so file access remains independently scoped.
+- Keep each live student module's typed destination in the catalogue; the dashboard uses it directly rather than falling back to itself.
+- Keep Python FastAPI isolated in backend/ for external hosting; separate authentication, caller-scoped Cloud transport, validated request models and ERP routes, forwarding user tokens with the publishable key and retaining database guards, so it cannot bypass permissions or disrupt the unchanged frontend.
+- Keep MongoDB opt-in and staged separately until data and authorization migration is verified; key owner documents by verified auth UUID and never use editable Mongo details for roles, so adding Atlas cannot silently replace Cloud guards or erase existing records.
+- Notices, test_marks, leave_applications and lecture_feedback are RLS-scoped: students read marks only for their linked roll, leave decisions go through review_leave(), and faculty see feedback only via my_feedback_summary() so ratings stay anonymous.
+- Compute below-requirement reports in src/lib/attendance-report.ts and mark parsing in src/lib/marks.ts, reusing the shared attendance requirement.
