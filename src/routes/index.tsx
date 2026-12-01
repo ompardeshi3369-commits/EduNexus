@@ -201,7 +201,7 @@ function Index() {
             <div className="hero-panel campus-photo-frame aspect-[16/10]">
               <img
                 src={campusHero}
-                alt="College campus illuminated at dusk under a purple sky"
+                alt="Modern campus academic block and courtyard at golden-hour dusk"
                 className="h-full w-full object-cover"
                 width={1600}
                 height={1000}

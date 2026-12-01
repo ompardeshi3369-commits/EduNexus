@@ -5,12 +5,20 @@ import {
   ShieldCheck, Trophy, UserCheck, Users,
 } from "lucide-react";
 import { Reveal } from "@/hooks/use-reveal";
-import libraryImg from "@/assets/academic-library-vivid.jpg";
-import labImg from "@/assets/academic-depth-background.jpg";
-import classroomImg from "@/assets/campus-daylight.jpg";
-import examImg from "@/assets/academic-library-left.jpg";
-import campusHero from "@/assets/campus-hero.jpg";
+import classroomImg from "@/assets/campus-classroom.jpg";
 import campusLife from "@/assets/campus-life.jpg";
+import libraryImg from "@/assets/campus-library.jpg";
+import examImg from "@/assets/campus-exam.jpg";
+import labImg from "@/assets/campus-lab.jpg";
+import mentoringImg from "@/assets/campus-mentoring.jpg";
+import campusHero from "@/assets/campus-hero.jpg";
+import authCampus from "@/assets/auth-campus.jpg";
+import deptMca from "@/assets/dept-mca.jpg";
+import deptLabs from "@/assets/dept-labs.jpg";
+import deptLibrary from "@/assets/dept-library.jpg";
+import deptPlacements from "@/assets/dept-placements.jpg";
+import deptClubs from "@/assets/dept-clubs.jpg";
+import deptAlumni from "@/assets/dept-alumni.jpg";
 
 const FAN = [
   { icon: CalendarDays, img: classroomImg, title: "Timetable", line: "Mon · 09:15 DBMS — Lab 2", tone: 1 },
@@ -18,9 +26,9 @@ const FAN = [
   { icon: BookOpen, img: libraryImg, title: "Study Notes", line: "Unit 3 · Java OOP.pdf", tone: 3 },
   { icon: CalendarClock, img: examImg, title: "Examinations", line: "Internal test · 2 Dec", tone: 4 },
   { icon: ClipboardCheck, img: labImg, title: "Assignments", line: "DS mini task due Fri", tone: 5 },
-  { icon: MessagesSquare, img: classroomImg, title: "Faculty Connect", line: "Ask your mentor", tone: 1 },
+  { icon: MessagesSquare, img: mentoringImg, title: "Faculty Connect", line: "Ask your mentor", tone: 1 },
   { icon: Bell, img: campusHero, title: "Notices", line: "Cultural fest 2026", tone: 2 },
-  { icon: Trophy, img: campusLife, title: "Certificates", line: "NPTEL · Cloud", tone: 3 },
+  { icon: Trophy, img: authCampus, title: "Certificates", line: "NPTEL · Cloud", tone: 3 },
 ];
 
 const STACK = [
@@ -38,12 +46,12 @@ const BENTO = [
 ];
 
 const DEPTS = [
-  { img: classroomImg, icon: Monitor, name: "MCA", sub: "Computer Applications" },
-  { img: labImg, icon: FlaskConical, name: "Labs", sub: "6 computing labs" },
-  { img: libraryImg, icon: Library, name: "Library", sub: "Huge collection of books" },
-  { img: campusHero, icon: Trophy, name: "Placements", sub: "Highest package 15.11 LPA" },
-  { img: campusLife, icon: Users, name: "Clubs", sub: "Orbitx & student clubs" },
-  { img: examImg, icon: GraduationCap, name: "Alumni", sub: "At Credit Suisse, PubMatic, TCS" },
+  { img: deptMca, icon: Monitor, name: "MCA", sub: "Computer Applications" },
+  { img: deptLabs, icon: FlaskConical, name: "Labs", sub: "6 computing labs" },
+  { img: deptLibrary, icon: Library, name: "Library", sub: "Huge collection of books" },
+  { img: deptPlacements, icon: Trophy, name: "Placements", sub: "Highest package 15.11 LPA" },
+  { img: deptClubs, icon: Users, name: "Clubs", sub: "Orbitx & student clubs" },
+  { img: deptAlumni, icon: GraduationCap, name: "Alumni", sub: "At Credit Suisse, PubMatic, TCS" },
 ];
 
 export function LandingShowcase() {

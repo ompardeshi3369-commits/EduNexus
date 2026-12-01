@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import logo from "@/assets/edunexus-logo.png";
-import campusHero from "@/assets/campus-hero.jpg";
+import campusHero from "@/assets/auth-campus.jpg";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/page-head";
 import { matchesLoginRole } from "@/lib/login-role";
