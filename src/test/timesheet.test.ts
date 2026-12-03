@@ -9,6 +9,6 @@ describe("timesheet plans", () => {
     expect(() => parsePlanCsv("date,topic\n2026-11-30,")).toThrow();
   });
   it("populates only the selected course's actual timetable dates", () => {
-    expect(matchingPlanDates({ subject: "Business Statistics", division: "A" }, "2026-11-30", "2026-12-06")).toEqual(["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-05"]);
+    expect(matchingPlanDates({ subject: "Business Statistics", division: "A" }, "2026-11-30", "2026-12-06")).toEqual(["2026-11-30", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-05"]);
   });
 });

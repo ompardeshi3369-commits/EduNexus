@@ -1,4 +1,5 @@
-/** MCA-I (Sem I) timetables for Divisions A–D, Academic Year 2026-27, W.E.F. 05.10.2026. */
+/** MCA-I (Sem I) timetables for Divisions A–D, Academic Year 2026-27, W.E.F. 01.12.2026. */
+export const TIMETABLE_WEF = "01.12.2026";
 export type Course = { code: string; name: string; faculty: string; grad: string };
 export type CourseKey = "PP" | "DSA" | "ADBMS" | "BS" | "SEPM" | "ELECTIVE" | "PBPP" | "PBDSA" | "MP" | "SS" | "IKS" | "HR" | "MENTOR";
 export type DivisionId = "A" | "B" | "C" | "D";
@@ -41,42 +42,42 @@ export const DIVISIONS: Record<DivisionId, Division> = {
     id: "A", room: "F2-04", coordinator: "Prof. Vishwas Kenchi",
     courses: buildCourses({ PP: "Prof. Gaurav Gupta", DSA: "Dr. Rupali Pawar", ADBMS: "Prof. Rupali Nirmal", BS: "Prof. Vishwas Kenchi", SEPM: "Prof. Vanita Pawase", PBPP: "Prof. Gaurav Gupta & Prof. Sakshi Pandit", PBDSA: "Dr. Rupali Pawar & Prof. Sarika Kore", SS: "Dr. Nilima Chincholkar", IKS: "Prof. Titir Sharma" }),
     periods: [
-      T(P1, "09:00", [c("BS", "F-204"), EL, c("BS", "F-204"), c("SEPM", "F-204"), c("SEPM", "F-204"), c("BS", "F-204")]),
-      T(P2, "10:00", [c("PBPP", "LAB 1"), c("PBPP", "LAB 1"), c("PBDSA", "LAB 2"), c("PBDSA", "LAB 2"), c("ADBMS", "F4-04"), c("PP", "F-204")]),
+      T(P1, "09:00", [c("BS", "F2-04"), EL, c("BS", "F2-04"), c("PP", "F2-04"), c("PP", "F2-04"), c("BS", "F2-04")]),
+      T(P2, "10:00", [c("PBPP", "LAB 1"), c("PBPP", "LAB 1"), c("PBDSA", "LAB 2"), c("PBDSA", "LAB 2"), c("ADBMS", "F2-04"), c("PP", "F2-04")]),
       SHORT,
-      T(P3, "11:15", [c("DSA", "F-204"), c("BS", "F-204"), EL, c("DSA", "F-204"), EL, c("SEPM", "F-204")]),
-      T(P4, "12:15", [c("SEPM", "F-204"), c("ADBMS", "F4-04"), c("ADBMS", "F4-04"), c("ADBMS", "F4-04"), c("PP", "F-204"), c("MP", "F2-04")]),
+      T(P3, "11:15", [c("DSA", "F2-04"), c("BS", "F2-04"), EL, c("DSA", "F2-04"), EL, c("SEPM", "F2-04")]),
+      T(P4, "12:15", [c("SEPM", "F2-04"), c("ADBMS", "F2-04"), c("ADBMS", "F2-04"), c("ADBMS", "F2-04"), c("PP", "F2-04"), c("PP", "F2-04")]),
       LUNCH,
-      T(P5, "14:00", [EL, c("DSA", "F-204"), c("DSA", "F-204"), c("PP", "F-204"), c("PP", "F-204"), c("MENTOR", "F2-04")]),
-      T(P6, "15:00", [c("IKS", "F-204"), c("HR", "F2-04"), null, null, c("SS", "F2-04"), null]),
+      T(P5, "14:00", [EL, c("DSA", "F2-04"), c("DSA", "F2-04"), c("SEPM", "F2-04"), c("SEPM", "F2-04"), c("MP", "F2-04")]),
+      T(P6, "15:00", [c("BS", "F2-04"), c("SEPM", "F2-04"), c("ADBMS", "F2-04"), EL, c("DSA", "F2-04"), c("MENTOR", "F2-04")]),
     ],
   },
   B: {
     id: "B", room: "F2-05", coordinator: "Prof. Vanita Pawase",
-    courses: buildCourses({ PP: "Prof. Gaurav Gupta", DSA: "Dr. Sakshi Pandit", ADBMS: "Prof. Rupali Nirmal", BS: "Prof. Vishwas Kenchi", SEPM: "Prof. Vanita Pawase", PBPP: "Dr. Dinesh Banswal & Prof. Rupali Nirmal", PBDSA: "Prof. Sakshi Pandit & Prof. Sarika Kore", SS: "Dr. Nilima Chincholkar", IKS: "Prof. Titir Sharma" }),
+    courses: buildCourses({ PP: "Dr. Dinesh Banswal", DSA: "Dr. Sakshi Pandit", ADBMS: "Prof. Rupali Nirmal", BS: "Prof. Vishwas Kenchi", SEPM: "Prof. Vanita Pawase", PBPP: "Dr. Dinesh Banswal & Prof. Rupali Nirmal", PBDSA: "Prof. Sakshi Pandit & Prof. Sarika Kore", SS: "Dr. Nilima Chincholkar", IKS: "Prof. Titir Sharma" }),
     periods: [
-      T(P1, "09:00", [c("SEPM", "F-205"), EL, c("PBDSA", "LAB 2"), c("PBDSA", "LAB 2"), c("PBPP", "LAB 1"), c("PBPP", "LAB 1")]),
-      T(P2, "10:00", [c("PP", "F-205"), c("ADBMS", "F-205"), c("SEPM", "F-205"), c("ADBMS", "F-205"), c("BS", "F-205"), c("ADBMS", "F-205")]),
+      T(P1, "09:00", [c("SEPM", "F2-05"), EL, c("PBDSA", "LAB 2"), c("PBDSA", "LAB 2"), c("PBPP", "LAB 1"), c("PBPP", "LAB 1")]),
+      T(P2, "10:00", [c("PP", "F2-05"), c("ADBMS", "F2-05"), c("SEPM", "F2-05"), c("ADBMS", "F2-05"), c("BS", "F2-05"), c("ADBMS", "F2-05")]),
       SHORT,
-      T(P3, "11:15", [c("DSA", "F-205"), c("PP", "F-205"), EL, c("SEPM", "F-205"), EL, c("BS", "F-205")]),
-      T(P4, "12:15", [c("ADBMS", "F-205"), c("SEPM", "F-205"), c("BS", "F-205"), c("BS", "F-205"), c("PP", "F-205"), c("MP", "F2-05")]),
+      T(P3, "11:15", [c("DSA", "F2-05"), c("PP", "F2-05"), EL, c("SEPM", "F2-05"), EL, c("BS", "F2-05")]),
+      T(P4, "12:15", [c("ADBMS", "F2-05"), c("SEPM", "F2-05"), c("BS", "F2-05"), c("BS", "F2-05"), c("PP", "F2-05"), c("PP", "F2-05")]),
       LUNCH,
-      T(P5, "14:00", [EL, c("DSA", "F-205"), c("PP", "F-205"), c("DSA", "F-205"), c("DSA", "F-205"), c("MENTOR", "F2-05")]),
-      T(P6, "15:00", [c("SS", "F2-05"), null, c("IKS", "F-205"), c("HR", "F2-05"), null, null]),
+      T(P5, "14:00", [EL, c("DSA", "F2-05"), c("PP", "F2-05"), c("DSA", "F2-05"), c("DSA", "F2-05"), c("MP", "F2-05")]),
+      T(P6, "15:00", [c("SEPM", "F2-05"), c("BS", "F2-05"), c("DSA", "F2-05"), EL, c("ADBMS", "F2-05"), c("MENTOR", "F2-05")]),
     ],
   },
   C: {
     id: "C", room: "F2-07", coordinator: "Prof. Shubhangni Dey",
     courses: buildCourses({ PP: "Prof. Gaurav Gupta", DSA: "Prof. Vrushali Godse", ADBMS: "Dr. Pratiksha Kamble", BS: "Prof. Bhupali Bhattu", SEPM: "Prof. Shubhangni Dey", PBPP: "Prof. Gaurav Gupta & Prof. Tanaji Gadhave", PBDSA: "Prof. Vrushali Godse & Prof. Sarika Kore", SS: "Prof. Mrudula Sarawade", IKS: "Prof. Monika Kothawale" }),
     periods: [
-      T(P1, "09:00", [c("SEPM", "F-405"), EL, c("ADBMS", "F4-05"), c("ADBMS", "F4-05"), c("DSA", "F-405"), c("PBDSA", "LAB 2")]),
-      T(P2, "10:00", [c("DSA", "F-405"), c("SEPM", "F-405"), c("PBPP", "LAB 2"), c("PBPP", "LAB 2"), c("PBDSA", "LAB 2"), c("ADBMS", "F4-05")]),
+      T(P1, "09:00", [c("SEPM", "F4-05"), EL, c("PP", "F4-05"), c("ADBMS", "F4-05"), c("DSA", "F4-05"), c("PBDSA", "LAB 2")]),
+      T(P2, "10:00", [c("DSA", "F4-05"), c("PP", "F4-05"), c("PBPP", "LAB 2"), c("PBPP", "LAB 2"), c("PBDSA", "LAB 2"), c("ADBMS", "F4-05")]),
       SHORT,
-      T(P3, "11:15", [c("BS", "F-405"), c("DSA", "F-405"), EL, c("DSA", "F-405"), EL, c("BS", "F-405")]),
-      T(P4, "12:15", [c("ADBMS", "F4-05"), c("PP", "F-405"), c("SEPM", "F-405"), c("PP", "F-405"), c("BS", "F-405"), c("MP", "F2-07")]),
+      T(P3, "11:15", [c("BS", "F4-05"), c("DSA", "F4-05"), EL, c("DSA", "F4-05"), EL, c("BS", "F4-05")]),
+      T(P4, "12:15", [c("PP", "F4-05"), c("PP", "F4-05"), c("SEPM", "F4-05"), c("PP", "F4-05"), c("BS", "F4-05"), c("DSA", "F4-05")]),
       LUNCH,
-      T(P5, "14:00", [EL, c("BS", "F-405"), c("PP", "F-405"), c("SEPM", "F-405"), c("HR", "F4-05"), c("MENTOR", "F2-07")]),
-      T(P6, "15:00", [c("PP", "F-405"), c("IKS", "F4-05"), c("SS", "F4-05"), null, null, null]),
+      T(P5, "14:00", [EL, c("BS", "F4-05"), c("ADBMS", "F4-05"), c("SEPM", "F4-05"), c("SEPM", "F4-05"), c("MP", "F2-07")]),
+      T(P6, "15:00", [c("ADBMS", "F4-05"), c("SEPM", "F4-05"), c("BS", "F4-05"), EL, c("ADBMS", "F4-05"), c("MENTOR", "F2-07")]),
     ],
   },
   D: {
@@ -87,10 +88,10 @@ export const DIVISIONS: Record<DivisionId, Division> = {
       T(P2, "10:00", [c("SEPM", "F4-04"), c("BS", "F4-04"), c("SEPM", "F4-04"), c("SEPM", "F4-04"), c("BS", "F4-04"), c("DSA", "F4-04")]),
       SHORT,
       T(P3, "11:15", [c("ADBMS", "F4-04"), c("PP", "F4-04"), EL, c("PP", "F4-04"), EL, c("PBPP", "LAB 1")]),
-      T(P4, "12:15", [c("PP", "F4-04"), c("SEPM", "F4-04"), c("ADBMS", "F4-04"), c("ADBMS", "F4-04"), c("DSA", "F4-04"), c("MP", "F4-04")]),
+      T(P4, "12:15", [c("PP", "F4-04"), c("SEPM", "F4-04"), c("ADBMS", "F4-04"), c("ADBMS", "F4-04"), c("DSA", "F4-04"), c("SEPM", "F4-04")]),
       LUNCH,
-      T(P5, "14:00", [EL, c("PBPP", "LAB 1"), c("PP", "F4-04"), c("PBDSA", "LAB 1"), c("PBDSA", "LAB 1"), c("MENTOR", "F4-04")]),
-      T(P6, "15:00", [c("HR", "F4-04"), null, null, c("SS", "F4-04"), c("IKS", "F4-04"), null]),
+      T(P5, "14:00", [EL, c("PBPP", "LAB 1"), c("PP", "F4-04"), c("PBDSA", "LAB 1"), c("PBDSA", "LAB 1"), c("MP", "F4-04")]),
+      T(P6, "15:00", [c("BS", "F4-04"), c("DSA", "F4-04"), c("ADBMS", "F4-04"), EL, c("PP", "F4-04"), c("MENTOR", "F4-04")]),
     ],
   },
 };

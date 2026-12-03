@@ -5,7 +5,7 @@ import { ModulePage } from "@/components/module-page";
 import { ExportButtons } from "@/components/export-buttons";
 import { Reveal } from "@/hooks/use-reveal";
 import { pageHead } from "@/lib/page-head";
-import { DAYS, DIVISIONS, DIVISION_IDS, DEFAULT_DIVISION, asDivision, timetableDayIndex, type DivisionId } from "@/lib/timetable";
+import { DAYS, DIVISIONS, DIVISION_IDS, DEFAULT_DIVISION, TIMETABLE_WEF, asDivision, timetableDayIndex, type DivisionId } from "@/lib/timetable";
 import { useMe } from "@/hooks/use-me";
 
 export const Route = createFileRoute("/_authenticated/dashboard/modules/my-time-table")({
@@ -60,10 +60,10 @@ function TimeTablePage() {
       <Reveal>
         <div className="glass overflow-hidden rounded-3xl">
           <div className="flex flex-wrap items-center gap-3 border-b border-border/60 px-5 py-4">
-            <ExportButtons build={() => ({ title: `My Time Table - MCA-I Division ${div.id}`, subtitle: `Class room ${div.room}`, tables: [{ columns: ["Time", ...DAYS], rows: PERIODS.map(p => "breakLabel" in p ? [p.time, ...DAYS.map(() => p.breakLabel)] : [p.time, ...p.slots.map(sl => sl ? `${COURSES[sl.course]?.name ?? sl.course} (${COURSES[sl.course]?.faculty ?? ""}) ${sl.room}` : "-")]) }] })} />
+            <ExportButtons build={() => ({ title: `My Time Table - MCA-I Division ${div.id}`, subtitle: `Class room ${div.room} · W.E.F. ${TIMETABLE_WEF}`, tables: [{ columns: ["Time", ...DAYS], rows: PERIODS.map(p => "breakLabel" in p ? [p.time, ...DAYS.map(() => p.breakLabel)] : [p.time, ...p.slots.map(sl => sl ? `${COURSES[sl.course]?.name ?? sl.course} (${COURSES[sl.course]?.faculty ?? ""}) ${sl.room}` : "-")]) }] })} />
             <Clock className="h-4 w-4 text-primary" />
             <span className="text-xs font-semibold tracking-[0.2em] text-muted-foreground">
-              ACADEMIC YEAR 2026-27 · W.E.F. 05.10.2026
+              ACADEMIC YEAR 2026-27 · W.E.F. {TIMETABLE_WEF}
             </span>
             <LiveClock />
           </div>
